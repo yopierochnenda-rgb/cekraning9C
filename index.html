@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Akademik | SMPN 1 Cibingbin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a; /* Navy Blue */
+            --primary-hover: #1e40af;
+            --secondary: #3b82f6; /* Bright Blue */
+            --bg-color: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .card-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .card-header p {
+            font-size: 14px;
+            color: #e0f2fe;
+            font-weight: 400;
+        }
+
+        .card-body {
+            padding: 30px 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.2);
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 8px -1px rgba(30, 58, 138, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Loading Spinner */
+        .loader-container {
+            display: none;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Result Section */
+        #result {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .student-profile {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .student-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .student-nisn {
+            font-size: 14px;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-value.rank {
+            color: #d97706; /* Gold/Amber color for rank */
+        }
+
+        .error-message {
+            display: none;
+            margin-top: 20px;
+            background-color: #fef2f2;
+            color: #dc2626;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid #fecaca;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <h2>PENGUMUMAN RANKING KELAS 9C</h2>
+        <p>SMP Negeri 1 Cibingbin</p>
+    </div>
+    
+    <div class="card-body">
+        <div class="input-group">
+            <label for="nisn">Nomor Induk Siswa Nasional (NISN)</label>
+            <input type="text" id="nisn" placeholder="Ketik NISN di sini..." autocomplete="off">
+        </div>
+        
+        <button onclick="cekRanking()">Cari Data Siswa</button>
+
+        <div id="loading" class="loader-container">
+            <div class="spinner"></div>
+            <div class="loader-text">Memeriksa database sekolah...</div>
+        </div>
+
+        <div id="error" class="error-message"></div>
+
+        <div id="result">
+            <div class="student-profile">
+                <div class="student-name" id="resNama">Nama Siswa</div>
+                <div class="student-nisn">NISN: <span id="resNisn">12345678</span></div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Nilai Rata-Rata</div>
+                    <div class="stat-value" id="resNilai">0.00</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Peringkat Kelas</div>
+                    <div class="stat-value rank">#<span id="resPeringkat">0</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // URL Web App Anda sudah terpasang otomatis di sini
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyo4MuX9rO2HmMyZOb4SUyA0sLyiVY5Xg8li7hra7l6-w_bxRD12a5IKMinKaUCBnWECg/exec';
+
+    // Fitur tambahan: Tekan tombol "Enter" di keyboard untuk mencari
+    document.getElementById("nisn").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            cekRanking();
+        }
+    });
+
+    function cekRanking() {
+        const nisnInput = document.getElementById('nisn');
+        const nisn = nisnInput.value.trim();
+        const loading = document.getElementById('loading');
+        const resultDiv = document.getElementById('result');
+        const errorDiv = document.getElementById('error');
+
+        if (!nisn) {
+            nisnInput.style.borderColor = "#dc2626";
+            setTimeout(() => { nisnInput.style.borderColor = "var(--border-color)"; }, 2000);
+            return;
+        }
+
+        // Reset UI
+        resultDiv.style.display = 'none';
+        errorDiv.style.display = 'none';
+        loading.style.display = 'block';
+
+        fetch(`${scriptURL}?nisn=${nisn}`)
+            .then(response => response.json())
+            .then(data => {
+                loading.style.display = 'none';
+                
+                if (data.status === 'success') {
+                    document.getElementById('resNama').innerText = data.nama;
+                    document.getElementById('resNisn').innerText = data.nisn;
+                    document.getElementById('resNilai').innerText = data.nilai;
+                    document.getElementById('resPeringkat').innerText = data.peringkat;
+                    resultDiv.style.display = 'block';
+                } else {
+                    errorDiv.innerText = data.message;
+                    errorDiv.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                loading.style.display = 'none';
+                errorDiv.innerText = "Koneksi terputus. Pastikan internet Anda stabil.";
+                errorDiv.style.display = 'block';
+            });
+    }
+</script>
+
+</body>
+</html>
